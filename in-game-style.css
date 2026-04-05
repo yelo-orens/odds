@@ -1,0 +1,9 @@
+@font-face {
+    font-family: "Inter Tight";
+    src: url("https://assets.awwwards.com/assets/fonts/inter-tight/InterTight-VariableFont_wght.ttf") format("truetype");
+}
+
+body{
+    font-family: "Inter Tight";
+}
+
