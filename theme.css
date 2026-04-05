@@ -27,11 +27,13 @@
 html {
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
+    overflow-x: hidden;
 }
 
 body {
     margin: 0;
     min-height: 100vh;
+    min-height: 100dvh;
     font-family: "Inter Tight", system-ui, sans-serif;
     font-size: 15px;
     color: var(--text);
@@ -47,6 +49,7 @@ body {
         );
     display: flex;
     flex-direction: column;
+    overflow-x: hidden;
 }
 
 .site-header {
@@ -54,7 +57,10 @@ body {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    padding: 1.125rem clamp(1.25rem, 4vw, 2.75rem);
+    padding-top: max(1.125rem, env(safe-area-inset-top, 0px));
+    padding-right: max(clamp(1.25rem, 4vw, 2.75rem), env(safe-area-inset-right, 0px));
+    padding-bottom: 1.125rem;
+    padding-left: max(clamp(1.25rem, 4vw, 2.75rem), env(safe-area-inset-left, 0px));
     border-bottom: 1px solid var(--border);
     background: rgba(244, 244, 242, 0.85);
     backdrop-filter: blur(10px);
@@ -81,10 +87,14 @@ a.odds-logo:hover {
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    padding: clamp(2.5rem, 10vw, 5rem) clamp(1.25rem, 4vw, 2.75rem);
+    padding-top: clamp(1.75rem, 8vw, 5rem);
+    padding-right: max(clamp(1rem, 4vw, 2.75rem), env(safe-area-inset-right, 0px));
+    padding-bottom: max(clamp(2rem, 8vw, 5rem), env(safe-area-inset-bottom, 0px));
+    padding-left: max(clamp(1rem, 4vw, 2.75rem), env(safe-area-inset-left, 0px));
     max-width: 36rem;
     margin: 0 auto;
     width: 100%;
+    min-width: 0;
     text-align: center;
 }
 
@@ -111,6 +121,9 @@ a.odds-logo:hover {
     line-height: 1.65;
     color: var(--text-muted);
     max-width: 26rem;
+    width: 100%;
+    padding: 0 0.25rem;
+    text-wrap: balance;
 }
 
 .start-button,
@@ -184,4 +197,70 @@ a.odds-logo:hover {
 .btn-ghost:focus-visible {
     outline: 2px solid var(--text);
     outline-offset: 3px;
+}
+
+.start-button,
+.btn-primary,
+.pick-button,
+.btn-ghost {
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: rgba(10, 10, 10, 0.08);
+}
+
+@media (max-width: 480px) {
+    body {
+        background-image:
+            linear-gradient(180deg, rgba(255, 255, 255, 0.45) 0%, transparent 28%),
+            repeating-linear-gradient(
+                90deg,
+                transparent,
+                transparent 47px,
+                rgba(10, 10, 10, 0.025) 47px,
+                rgba(10, 10, 10, 0.025) 48px
+            );
+    }
+
+    .react-fast {
+        font-size: clamp(2.25rem, 10.5vw, 3.5rem);
+    }
+
+    .game-heading {
+        font-size: clamp(1.65rem, 8vw, 2.5rem);
+    }
+
+    .description-text {
+        font-size: 0.875rem;
+        line-height: 1.6;
+    }
+
+    .start-button,
+    .btn-primary {
+        width: 100%;
+        max-width: 20rem;
+        min-height: 3rem;
+        padding-top: 1rem;
+        padding-bottom: 1rem;
+    }
+
+    .btn-ghost {
+        min-height: 2.75rem;
+        padding: 0.5rem 0.75rem;
+        margin-top: clamp(1.5rem, 4vw, 2.5rem);
+    }
+}
+
+@media (max-width: 360px) {
+    #main-box {
+        padding-left: max(0.75rem, env(safe-area-inset-left, 0px));
+        padding-right: max(0.75rem, env(safe-area-inset-right, 0px));
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .start-button:hover,
+    .btn-primary:hover,
+    .pick-button:hover:not(:disabled),
+    .pick-button.play-again:hover {
+        transform: none;
+    }
 }
