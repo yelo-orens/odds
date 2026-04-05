@@ -1,0 +1,187 @@
+/* Shared UI — editorial, Awwwards-inspired */
+
+@font-face {
+    font-family: "Inter Tight";
+    src: url("https://assets.awwwards.com/assets/fonts/inter-tight/InterTight-VariableFont_wght.ttf") format("truetype");
+    font-weight: 100 900;
+    font-display: swap;
+}
+
+:root {
+    --bg: #f4f4f2;
+    --bg-panel: #ffffff;
+    --text: #0a0a0a;
+    --text-muted: #5a5a5a;
+    --border: rgba(10, 10, 10, 0.1);
+    --border-strong: rgba(10, 10, 10, 0.22);
+    --shadow: 0 1px 0 rgba(255, 255, 255, 0.7) inset, 0 12px 40px rgba(0, 0, 0, 0.06);
+    --ease: cubic-bezier(0.25, 0.1, 0.25, 1);
+}
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+html {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    font-family: "Inter Tight", system-ui, sans-serif;
+    font-size: 15px;
+    color: var(--text);
+    background-color: var(--bg);
+    background-image:
+        linear-gradient(180deg, rgba(255, 255, 255, 0.5) 0%, transparent 32%),
+        repeating-linear-gradient(
+            90deg,
+            transparent,
+            transparent 79px,
+            rgba(10, 10, 10, 0.03) 79px,
+            rgba(10, 10, 10, 0.03) 80px
+        );
+    display: flex;
+    flex-direction: column;
+}
+
+.site-header {
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1.125rem clamp(1.25rem, 4vw, 2.75rem);
+    border-bottom: 1px solid var(--border);
+    background: rgba(244, 244, 242, 0.85);
+    backdrop-filter: blur(10px);
+}
+
+.odds-logo {
+    margin: 0;
+    font-size: 0.6875rem;
+    font-weight: 700;
+    letter-spacing: 0.28em;
+    text-transform: uppercase;
+    color: var(--text);
+    text-decoration: none;
+    transition: opacity 0.2s var(--ease);
+}
+
+a.odds-logo:hover {
+    opacity: 0.55;
+}
+
+#main-box {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: clamp(2.5rem, 10vw, 5rem) clamp(1.25rem, 4vw, 2.75rem);
+    max-width: 36rem;
+    margin: 0 auto;
+    width: 100%;
+    text-align: center;
+}
+
+.react-fast {
+    margin: 0 0 clamp(1rem, 3vw, 1.5rem);
+    font-size: clamp(2.75rem, 9vw, 4.75rem);
+    font-weight: 500;
+    line-height: 1.02;
+    letter-spacing: -0.035em;
+}
+
+.game-heading {
+    margin: 0 0 clamp(0.75rem, 2vw, 1.25rem);
+    font-size: clamp(2rem, 6vw, 3.25rem);
+    font-weight: 500;
+    line-height: 1.08;
+    letter-spacing: -0.03em;
+}
+
+.description-text {
+    margin: 0 0 clamp(1.75rem, 4vw, 2.5rem);
+    font-size: 0.9375rem;
+    font-weight: 400;
+    line-height: 1.65;
+    color: var(--text-muted);
+    max-width: 26rem;
+}
+
+.start-button,
+.btn-primary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.875rem 1.75rem;
+    min-height: 2.75rem;
+    font-family: inherit;
+    font-size: 0.6875rem;
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: #fff;
+    background: var(--text);
+    border: 1px solid var(--text);
+    border-radius: 2px;
+    cursor: pointer;
+    transition:
+        background 0.2s var(--ease),
+        color 0.2s var(--ease),
+        transform 0.2s var(--ease);
+}
+
+.start-button:hover,
+.btn-primary:hover {
+    background: #2a2a2a;
+    border-color: #2a2a2a;
+    transform: translateY(-1px);
+}
+
+.start-button:active,
+.btn-primary:active {
+    transform: translateY(0);
+}
+
+.btn-ghost {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: clamp(2rem, 5vw, 3rem);
+    padding: 0.5rem 0;
+    font-family: inherit;
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    color: var(--text-muted);
+    background: none;
+    border: none;
+    border-bottom: 1px solid transparent;
+    cursor: pointer;
+    transition: color 0.2s var(--ease), border-color 0.2s var(--ease);
+}
+
+.btn-ghost:hover {
+    color: var(--text);
+    border-bottom-color: var(--border-strong);
+}
+
+.game-actions {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+}
+
+.start-button:focus-visible,
+.btn-primary:focus-visible,
+.pick-button:focus-visible,
+.btn-ghost:focus-visible {
+    outline: 2px solid var(--text);
+    outline-offset: 3px;
+}

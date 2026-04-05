@@ -1,9 +1,71 @@
-@font-face {
-    font-family: "Inter Tight";
-    src: url("https://assets.awwwards.com/assets/fonts/inter-tight/InterTight-VariableFont_wght.ttf") format("truetype");
+/* In-game — pick controls */
+
+#main-box.game-actions {
+    max-width: 46rem;
 }
 
-body{
-    font-family: "Inter Tight";
+.buttons-to-pick {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 0.75rem;
+    min-height: 3.25rem;
 }
 
+.pick-button {
+    min-width: 4.25rem;
+    padding: 0.7rem 1.1rem;
+    font-family: inherit;
+    font-size: 1rem;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    color: var(--text);
+    cursor: pointer;
+    border: 1px solid var(--border-strong);
+    border-radius: 2px;
+    background: var(--bg-panel);
+    box-shadow: var(--shadow);
+    transition:
+        border-color 0.2s var(--ease),
+        transform 0.15s var(--ease),
+        box-shadow 0.2s var(--ease);
+}
+
+.pick-button:hover:not(:disabled) {
+    border-color: var(--text);
+    transform: translateY(-2px);
+    box-shadow:
+        0 1px 0 rgba(255, 255, 255, 0.9) inset,
+        0 16px 36px rgba(0, 0, 0, 0.08);
+}
+
+.pick-button:active:not(:disabled) {
+    transform: translateY(0);
+}
+
+.pick-button:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+    transform: none;
+    box-shadow: none;
+}
+
+.pick-button.play-again {
+    margin-top: 0.5rem;
+    font-size: 0.6875rem;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: #fff;
+    background: var(--text);
+    border-color: var(--text);
+    box-shadow: none;
+}
+
+.pick-button.play-again:hover {
+    background: #2a2a2a;
+    border-color: #2a2a2a;
+    transform: translateY(-1px);
+}

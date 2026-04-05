@@ -1,13 +1,5 @@
-@font-face {
-    font-family: "Inter Tight";
-    src: url("https://assets.awwwards.com/assets/fonts/inter-tight/InterTight-VariableFont_wght.ttf") format("truetype");
-}
+/* Landing page — only overrides beyond theme */
 
-body{
-    font-family: "Inter Tight";
-}
-
-.odds-logo{
-   
-    font-family: "Inter Tight";
+#main-box {
+    max-width: 40rem;
 }
